@@ -1385,16 +1385,8 @@
                 }
             }
         }
-
-        async function handleGenerateSubmit(event) {
+async function handleGenerateSubmit(event) {
             event.preventDefault();
-
-            const activeKey = getActiveGeminiKey();
-            if (!activeKey) {
-                tampilkanToast("Masukkan Gemini API Key terlebih dahulu untuk menggunakan AI.", "error");
-                openModal("modal-apikey");
-                return;
-            }
 
             const menuObj = MENU_PERANGKAT.find(m => m.id === activeMenuId) || MENU_PERANGKAT[0];
             const jenjang = document.getElementById("input-jenjang").value;
@@ -1441,6 +1433,7 @@ Detail Pembelajaran:
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
+                        model: "gemini-2.5-flash",
                         contents: [{ parts: [{ text: userPrompt }] }],
                         systemInstruction: { parts: [{ text: systemPrompt }] },
                         generationConfig: { temperature: 0.65, maxOutputTokens: 8192 }
@@ -1470,7 +1463,7 @@ Detail Pembelajaran:
                 tampilkanToast(`${menuObj.title} berhasil disusun oleh SIPANDU AI!`, "success");
             } catch (error) {
                 console.error("Generate AI Error:", error);
-                tampilkanToast("Gagal menghubungi AI. Periksa koneksi internet atau validitas API Key Anda.", "error");
+                tampilkanToast("Gagal menghubungi server AI: " + (error.message || "Periksa koneksi internet Anda."), "error");
             } finally {
                 loadingOverlay.classList.add("hidden");
                 btnGenerate.disabled = false;
@@ -1531,7 +1524,7 @@ Detail Pembelajaran:
             const savedKey = localStorage.getItem("sipandu_gemini_api_key") || "";
             if (input) input.value = savedKey;
             if (label) {
-                label.textContent = savedKey ? "API Key Aktif" : "API Key";
+                label.textContent = "AI Server Aktif";
             }
         }
 
