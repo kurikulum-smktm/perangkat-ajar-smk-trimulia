@@ -1433,7 +1433,7 @@ Detail Pembelajaran:
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        model: "gemini-2.5-flash",
+                        model: "gemini-3.5-flash-lite",
                         contents: [{ parts: [{ text: userPrompt }] }],
                         systemInstruction: { parts: [{ text: systemPrompt }] },
                         generationConfig: { temperature: 0.65, maxOutputTokens: 8192 }
