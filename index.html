@@ -141,11 +141,11 @@
                     <span class="hidden sm:inline">Identitas</span>
                 </button>
 
-                <div id="btn-header-apikey"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span id="apikey-status-label">AI Aktif</span>
-                </div>
+                <button type="button" onclick="openModal('modal-apikey')" id="btn-header-apikey"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-edu-navy text-xs font-bold shadow-sm transition cursor-pointer">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span id="apikey-status-label">API Key</span>
+                </button>
             </div>
         </div>
 
@@ -430,4 +430,1344 @@
                 </div>
 
                 <!-- Kertas A4 Siap Cetak -->
-                <div id="printable-area" class="a4-paper bg-white w-full max-w-[210mm] min-h-[297mm] p-6 sm:p-
+                <div id="printable-area" class="a4-paper bg-white w-full max-w-[210mm] min-h-[297mm] p-6 sm:p-10 shadow-xl border border-slate-300 rounded-sm">
+                    
+                    <!-- Kop Dokumen Resmi -->
+                    <div style="border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 14px; text-align: center;">
+                        <div style="font-size: 11.5pt; font-weight: bold; letter-spacing: 0.5px;">YAYASAN PENDIDIKAN ISLAM TRIMULIA JAKARTA</div>
+                        <div id="kop-nama-sekolah" style="font-size: 14pt; font-weight: bold; margin-top: 2px;">SMK TRIMULIA JAKARTA</div>
+                        <div id="kop-sub-sekolah" style="font-size: 9.5pt;">Program Keahlian: Teknik Komputer dan Jaringan (TKJ), Manajemen Perkantoran & Layanan Bisnis (MPLB), Bisnis Retail (BR)</div>
+                    </div>
+
+                    <!-- Isi Dokumen Dinamis -->
+                    <div id="document-content"></div>
+
+                    <!-- Blok Tanda Tangan Standar Kemendikdasmen -->
+                    <table style="width: 100%; border: none; margin-top: 24px; page-break-inside: avoid;">
+                        <tr>
+                            <td style="width: 50%; border: none; text-align: left; padding: 0;">
+                                Mengetahui,<br>
+                                Kepala <span id="ttd-nama-sekolah">SMK Trimulia Jakarta</span>
+                                <br><br><br><br>
+                                <strong id="ttd-nama-kepsek" style="text-decoration: underline;">Juni Abdillah, S.Pd</strong><br>
+                                NIP. <span id="ttd-nip-kepsek">-</span>
+                            </td>
+                            <td style="width: 50%; border: none; text-align: left; padding-left: 40px;">
+                                <span id="ttd-kota-tanggal">Jakarta, 8 Agustus 2026</span><br>
+                                Guru Mata Pelajaran,
+                                <br><br><br><br>
+                                <strong id="ttd-nama-guru" style="text-decoration: underline;">Solihin, S.T</strong><br>
+                                NIP. <span id="ttd-nip-guru">-</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MODAL PENGATURAN IDENTITAS SEKOLAH & GURU                          -->
+    <!-- ===================================================================== -->
+    <div id="modal-identitas" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-edu-navy text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="building-2" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-display font-bold text-sm">Identitas Satuan Pendidikan & Guru</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-identitas')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="simpanIdentitas(event)" class="p-5 space-y-3 max-h-[80vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Satuan Pendidikan</label>
+                    <input type="text" id="id-sekolah" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Kompetensi Keahlian / Alamat</label>
+                    <input type="text" id="id-npsn" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Guru Penyusun</label>
+                        <input type="text" id="id-guru" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">NIP / NUPTK Guru</label>
+                        <input type="text" id="id-nip-guru" placeholder="-" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+                        <input type="text" id="id-kepsek" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+                        <input type="text" id="id-nip-kepsek" placeholder="-" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kota / Wilayah</label>
+                        <input type="text" id="id-kota" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tahun Ajaran</label>
+                        <input type="text" id="id-ta" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pengesahan</label>
+                        <input type="text" id="id-tanggal" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-identitas')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-edu-blue hover:bg-blue-700 text-xs font-bold text-white cursor-pointer">Simpan Identitas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MODAL PENGATURAN GEMINI API KEY (UNTUK MODE LOKAL / DOWNLOAD)      -->
+    <!-- ===================================================================== -->
+    <div id="modal-apikey" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-edu-navy text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-display font-bold text-sm">Konfigurasi Gemini API Key</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-apikey')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Agar fitur <strong>Generate Perangkat Ajar AI</strong> tetap berjalan saat file aplikasi ini diunduh dan dijalankan secara mandiri di komputer/HP Anda, masukkan <strong>Gemini API Key</strong> Anda (tersimpan aman secara lokal di browser).
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key</label>
+                    <input type="password" id="input-gemini-apikey" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-mono">
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="hapusApiKeyLokal()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus Key</button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeModal('modal-apikey')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Tutup</button>
+                        <button type="button" onclick="simpanApiKeyLokal()" class="px-4 py-2 rounded-xl bg-edu-blue hover:bg-blue-700 text-xs font-bold text-white cursor-pointer">Simpan API Key</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MODAL KALENDER PENDIDIKAN DISDIK DKI JAKARTA 2026/2027             -->
+    <!-- ===================================================================== -->
+    <div id="modal-kaldik" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-5 py-4 bg-edu-navy text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-display font-bold text-sm">Kalender Pendidikan Disdik DKI Jakarta TA 2026/2027</h3>
+                    <p class="text-[11px] text-blue-200">Acuan resmi distribusi Prota, Promes & Minggu Efektif (36 Pekan Efektif)</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-kaldik')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="filterKaldikAgenda('SEMUA')" class="kaldik-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-edu-navy text-white cursor-pointer">Semua (27 Agenda)</button>
+                    <button type="button" onclick="filterKaldikAgenda('GANJIL')" class="kaldik-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">Semester Ganjil (19 Pekan)</button>
+                    <button type="button" onclick="filterKaldikAgenda('GENAP')" class="kaldik-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">Semester Genap (17 Pekan)</button>
+                </div>
+                <a href="https://disdik.jakarta.go.id/kalender/c4a76f2e-9b1d-4e8a-a3f5-202620270001" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-bold text-edu-blue hover:underline">
+                    <span>Portal Disdik DKI</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-1">
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-300">
+                            <th class="p-2.5 text-left">Tanggal</th>
+                            <th class="p-2.5 text-left">Semester</th>
+                            <th class="p-2.5 text-left">Agenda / Kegiatan Pendidikan</th>
+                            <th class="p-2.5 text-left">Kategori</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kaldik-table-body" class="divide-y divide-slate-200"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MODAL RIWAYAT DOKUMEN                                              -->
+    <!-- ===================================================================== -->
+    <div id="modal-riwayat" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 bg-edu-navy text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-display font-bold text-sm">Riwayat Perangkat Ajar Tersimpan</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-riwayat')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="history-list" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6B. MODAL REGULASI CAPAIAN PEMBELAJARAN (KEPKA BSKAP 046/H/KR/2025)   -->
+    <!-- ===================================================================== -->
+    <div id="modal-regulasi-cp" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-5 py-4 bg-edu-navy text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="book-marked" class="w-5 h-5 text-amber-400"></i>
+                    <div>
+                        <h3 class="font-display font-bold text-sm">Regulasi Capaian Pembelajaran — KepKa BSKAP No. 046/H/KR/2025</h3>
+                        <p class="text-[11px] text-blue-200">Ditetapkan 16 Juli 2025 • Lampiran III untuk Jenjang SMK/MAK</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-regulasi-cp')" class="text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed">
+                <!-- Banner Tautan PDF Resmi -->
+                <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-edu-navy text-xs">Dokumen Resmi Kemendikdasmen (PDF)</div>
+                        <div class="text-[11px] text-slate-600">Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Dikdas, dan Dikmen.</div>
+                    </div>
+                    <a href="https://bpmpbabel.kemendikdasmen.go.id/PPID/wp-content/uploads/2025/07/KepKaBSKAP-046_2025-ttg-CP.pdf" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-edu-blue hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition shrink-0">
+                        <span>Buka Dokumen PDF Resmi</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Konsiderans & Dasar Hukum Terkini 2025 -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-edu-navy mb-2">1. Dasar Hukum & Pembaruan Regulasi 2025</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900">KepKa BSKAP No. 046/H/KR/2025</div>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Berlaku mulai Tahun Ajaran 2025/2026 & 2026/2027, secara resmi <strong>mencabut KepKa BSKAP No. 32/H/KR/2024</strong>. Ketentuan CP SMK/MAK tercantum dalam <strong>Lampiran III</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900">Permendikdasmen No. 10, 12 & 13 Tahun 2025</div>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Selaras dengan SKL 8 Dimensi Profil Lulusan (No. 10/2025), Standar Isi (No. 12/2025), dan Struktur Kurikulum (No. 13/2025).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 Dimensi Profil Lulusan -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-edu-navy mb-2">2. Delapan (8) Dimensi Profil Lulusan (SKL 2025)</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">1. Keimanan & Ketakwaan terhadap Tuhan YME</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">2. Kewargaan</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">3. Penalaran Kritis</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">4. Kreativitas</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">5. Kolaborasi</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">6. Kemandirian</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">7. Kesehatan</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900 text-[11px]">8. Komunikasi</div>
+                    </div>
+                </div>
+
+                <!-- Pemetaan Fase SMK Lampiran III -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-edu-navy mb-2">3. Pemetaan Fase SMK (Lampiran III KepKa BSKAP 046/H/KR/2025)</h4>
+                    <table class="w-full text-xs border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800">
+                                <th class="border border-slate-300 p-2 text-left w-1/4">Fase & Kelas</th>
+                                <th class="border border-slate-300 p-2 text-left">Fokus Kurikulum & Kelompok Mata Pelajaran SMK Trimulia Jakarta</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-300 p-2 font-bold text-edu-navy">Fase E (Kelas X)</td>
+                                <td class="border border-slate-300 p-2">Fondasi literasi, numerasi, karakter, serta <strong>Dasar-Dasar Program Keahlian</strong> (TKJ, MPLB, BR), Projek IPAS, Informatika, dan Koding & Kecerdasan Artifisial.</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-2 font-bold text-edu-navy">Fase F (Kelas XI & XII)</td>
+                                <td class="border border-slate-300 p-2">Pendalaman <strong>Konsentrasi Keahlian</strong> spesifik (Administrasi Sistem & Keamanan Jaringan, Pengelolaan Data & SDM Perkantoran, Pemasaran Bisnis Retail), Produk Kreatif & Kewirausahaan, serta Praktik Kerja Lapangan (PKL).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. JAVASCRIPT UTAMA & BASIS DATA SMK TRIMULIA                         -->
+    <!-- ===================================================================== -->
+    <script>
+        const apiKey = ""; // Otomatis terisi di lingkungan preview atau via localStorage saat diunduh
+
+        // =====================================================================
+        // DATA GURU SMK TRIMULIA JAKARTA TA 2026/2027
+        // =====================================================================
+        const DATA_GURU_SMK_TRIMULIA = [
+            { kode: "2", nama: "Solihin, S.T", nip: "-", mapel: ["Dasar-Dasar Program Keahlian TKJ", "Perencanaan dan Pengalamatan Jaringan", "Teknologi Jaringan Kabel dan Nirkabel", "Koding dan Kecerdasan Artifisial"], kelas: "X TKJ, XI TKJ, XII TKJ", jpMinggu: 21 },
+            { kode: "3", nama: "Zaki Fakaruddin, S.Sos", nip: "-", mapel: ["Dasar-Dasar Program Keahlian BR", "Administrasi Transaksi dan Bisnis"], kelas: "X BR, XI BR, XII BR", jpMinggu: 15 },
+            { kode: "4", nama: "Ery Fathoni, S.Pd", nip: "-", mapel: ["Conversation", "Bahasa Inggris"], kelas: "X, XI, XII", jpMinggu: 15 },
+            { kode: "5", nama: "H. Masriki, S.Pd", nip: "-", mapel: ["Layanan Komunikasi dan Informasi", "Strategi Komunikasi Bisnis"], kelas: "X, XI, XII", jpMinggu: 17 },
+            { kode: "6", nama: "Dra. Hj. Sukamti Ar. M.Pd", nip: "-", mapel: ["Pengelolaan Data Perkantoran", "Dasar-Dasar Program Keahlian MPLB"], kelas: "X MPLB 1, X MPLB 2, XII MPLB 1, XII MPLB 2", jpMinggu: 16 },
+            { kode: "7", nama: "Rochman, S.Pd", nip: "-", mapel: ["Pengelolaan Ekonomi dan Keuangan", "KKPI"], kelas: "X, XI, XII", jpMinggu: 34 },
+            { kode: "8", nama: "R. Empu Cahyoari Yuwono, S.Kom", nip: "-", mapel: ["Keamanan Jaringan", "Administrasi Sistem Jaringan", "Pemasangan dan Konfigurasi Jaringan", "KKPI"], kelas: "XI TKJ, XII TKJ", jpMinggu: 24 },
+            { kode: "9", nama: "Drs. H. Edi Sari", nip: "-", mapel: ["Penataan dan Pendistribusian Produk"], kelas: "XI BR, XII BR", jpMinggu: 8 },
+            { kode: "10", nama: "Sugiyanto, S.Pd", nip: "-", mapel: ["Matematika"], kelas: "X MPLB 1, X MPLB 2, X TKJ, X BR", jpMinggu: 19 },
+            { kode: "11", nama: "Riswanto, S.Pd.MM", nip: "-", mapel: ["Pemasaran Bisnis Retail", "Strategi Komunikasi Bisnis"], kelas: "XI BR, XII BR", jpMinggu: 15 },
+            { kode: "12", nama: "Sri Hartati, S.Pd", nip: "-", mapel: ["Pengelolaan SDM dan Sarpras", "Produk Kreatif dan Kewirausahaan"], kelas: "XI MPLB, XII MPLB 1, XII MPLB 2", jpMinggu: 24 },
+            { kode: "13", nama: "Drs. M. Sidik", nip: "-", mapel: ["Pendidikan Agama dan Budi Pekerti"], kelas: "XII MPLB 1, XII MPLB 2, XII TKJ, XII BR", jpMinggu: 12 },
+            { kode: "14", nama: "Ratna Ayu W, S.Pd", nip: "-", mapel: ["Bahasa Jepang"], kelas: "X, XI, XII", jpMinggu: 22 },
+            { kode: "15", nama: "Sukaya, SS", nip: "-", mapel: ["Bahasa Inggris", "Conversation"], kelas: "X, XI MPLB", jpMinggu: 10 },
+            { kode: "16", nama: "Syaprudin Yahya, S.Pd.I", nip: "-", mapel: ["Fiqih"], kelas: "XI, XII", jpMinggu: 14 },
+            { kode: "17", nama: "Riswati, S.Pd", nip: "-", mapel: ["Dasar-Dasar Program Keahlian MPLB", "Pengelolaan Data Perkantoran"], kelas: "X MPLB 1, X MPLB 2", jpMinggu: 10 },
+            { kode: "18", nama: "Indah Wahyu W, SE", nip: "-", mapel: ["Sejarah", "Produk Kreatif dan Kewirausahaan"], kelas: "X, XI BR, XII BR", jpMinggu: 22 },
+            { kode: "19", nama: "Yuni A. Ridwan, S.Ag", nip: "-", mapel: ["Seni Budaya"], kelas: "X MPLB 1, X MPLB 2, X TKJ, X BR", jpMinggu: 8 },
+            { kode: "20", nama: "Ferry Agung W, S.Pd", nip: "-", mapel: ["PJOK / Penjas Orkes"], kelas: "X, XI", jpMinggu: 14 },
+            { kode: "21", nama: "Bahrudin, S.Pd.I", nip: "-", mapel: ["Fiqih", "Pendidikan Agama dan Budi Pekerti", "Tahsin Al Quran"], kelas: "X, XI", jpMinggu: 20 },
+            { kode: "22", nama: "Rachmad Hadiansyah, S.IP", nip: "-", mapel: ["Pendidikan Pancasila / PPKn"], kelas: "X, XI, XII BR", jpMinggu: 22 },
+            { kode: "23", nama: "Ade Ernawati, S.Pd.I", nip: "-", mapel: ["Tahsin Al Quran"], kelas: "X TKJ, XII", jpMinggu: 16 },
+            { kode: "24", nama: "Markiah, S.Ag", nip: "-", mapel: ["Bahasa Indonesia"], kelas: "XI TKJ, XII", jpMinggu: 21 },
+            { kode: "25", nama: "Neneng Irmawati, S.Pd", nip: "-", mapel: ["Matematika"], kelas: "XI, XII MPLB 2", jpMinggu: 18 },
+            { kode: "26", nama: "Sarah Afifah, S.Pd", nip: "-", mapel: ["Projek IPAS"], kelas: "X MPLB 1, X MPLB 2, X TKJ, X BR", jpMinggu: 24 },
+            { kode: "27", nama: "Siti Khairunnisa, S.Pd", nip: "-", mapel: ["Bahasa Indonesia"], kelas: "X MPLB 1, X MPLB 2, X TKJ, X BR", jpMinggu: 16 },
+            { kode: "28", nama: "H. Hidayatullah, SE.I", nip: "-", mapel: ["Informatika"], kelas: "X MPLB 1, X MPLB 2, X TKJ, X BR", jpMinggu: 8 },
+            { kode: "29", nama: "Mulyadi, SE", nip: "-", mapel: ["Produk Kreatif dan Kewirausahaan"], kelas: "XI TKJ, XII TKJ, XII BR", jpMinggu: 12 },
+            { kode: "30", nama: "Imron Junaidi, SS", nip: "-", mapel: ["Pendidikan Agama dan Budi Pekerti", "Bahasa Inggris"], kelas: "X BR, XII", jpMinggu: 24 },
+            { kode: "31", nama: "Aziz Suseno, S.Kom", nip: "-", mapel: ["Koding dan Kecerdasan Artifisial", "Teknologi Jaringan Kabel dan Nirkabel"], kelas: "X TKJ, XI TKJ", jpMinggu: 13 }
+        ];
+
+        // =====================================================================
+        // MENU 10 PERANGKAT AJAR KURIKULUM MERDEKA SMK
+        // =====================================================================
+        const MENU_PERANGKAT = [
+            { id: "modul_ajar", title: "Modul Ajar / RPP Plus", icon: "book-open-check", shortDesc: "RPP PjBL, Teaching Factory & Deep Learning" },
+            { id: "cp_atp", title: "Analisis CP & ATP", icon: "git-branch", shortDesc: "Pemetaan Capaian & Alur Tujuan Pembelajaran" },
+            { id: "prota", title: "Program Tahunan (Prota)", icon: "calendar-range", shortDesc: "Distribusi alokasi JP 36 pekan efektif" },
+            { id: "promes", title: "Program Semester (Promes)", icon: "calendar-check", shortDesc: "Matriks jadwal mingguan Kaldik DKI" },
+            { id: "lkpd", title: "LKPD / Jobsheet Praktik", icon: "clipboard-list", shortDesc: "Lembar kerja praktik & SOP K3LH" },
+            { id: "bahan_ajar", title: "Bahan Ajar & Glosarium", icon: "file-spreadsheet", shortDesc: "Uraian materi ringkas & studi kasus" },
+            { id: "asesmen", title: "Kisi-Kisi & Soal Asesmen", icon: "check-square", shortDesc: "Kisi-kisi HOTS, soal PG/uraian & kunci" },
+            { id: "p5", title: "Modul Projek P5 SMK", icon: "users", shortDesc: "Projek tema wajib Kebekerjaan" },
+            { id: "jurnal", title: "Jurnal Mengajar Guru", icon: "notebook-pen", shortDesc: "Agenda harian KBM & refleksi kelas" },
+            { id: "minggu_efektif", title: "Rincian Minggu Efektif", icon: "calculator", shortDesc: "Analisis pekan efektif & tidak efektif" }
+        ];
+
+        // =====================================================================
+        // DATA KALENDER PENDIDIKAN DISDIK DKI JAKARTA TA 2026/2027
+        // =====================================================================
+        const AGENDA_KALDIK_DKI = [
+            { tanggal: "1 – 11 Juli 2026", semester: "GANJIL", kegiatan: "Libur Akhir Tahun Ajaran 2025/2026", kategori: "Libur Semester" },
+            { tanggal: "13 Juli 2026", semester: "GANJIL", kegiatan: "Hari Pertama Masuk Sekolah Tahun Ajaran 2026/2027", kategori: "Hari Efektif" },
+            { tanggal: "13 – 15 Juli 2026", semester: "GANJIL", kegiatan: "Masa Pengenalan Lingkungan Sekolah (MPLS) & Administrasi Kelas", kategori: "Kegiatan Sekolah" },
+            { tanggal: "17 Agustus 2026", semester: "GANJIL", kegiatan: "Libur Nasional HUT Kemerdekaan RI ke-81", kategori: "Libur Nasional" },
+            { tanggal: "25 Agustus 2026", semester: "GANJIL", kegiatan: "Libur Nasional / Hari Besar Keagamaan", kategori: "Libur Nasional" },
+            { tanggal: "30 Nov – 4 Des 2026", semester: "GANJIL", kegiatan: "Penilaian Akhir Semester (PAS) / ASAS Semester Ganjil", kategori: "Asesmen" },
+            { tanggal: "18 Desember 2026", semester: "GANJIL", kegiatan: "Pembagian Buku Laporan Hasil Belajar (Rapor) Semester Ganjil", kategori: "Rapor" },
+            { tanggal: "21 – 31 Des 2026", semester: "GANJIL", kegiatan: "Libur Semester Ganjil Tahun Ajaran 2026/2027", kategori: "Libur Semester" },
+            { tanggal: "25 Desember 2026", semester: "GANJIL", kegiatan: "Libur Nasional Hari Raya Natal", kategori: "Libur Nasional" },
+            { tanggal: "1 – 2 Januari 2027", semester: "GENAP", kegiatan: "Libur Nasional Tahun Baru 2027 & Cuti Bersama", kategori: "Libur Nasional" },
+            { tanggal: "4 Januari 2027", semester: "GENAP", kegiatan: "Hari Pertama Masuk Sekolah Semester Genap", kategori: "Hari Efektif" },
+            { tanggal: "6 Februari 2027", semester: "GENAP", kegiatan: "Libur Nasional", kategori: "Libur Nasional" },
+            { tanggal: "8 – 10 Februari 2027", semester: "GENAP", kegiatan: "Perkiraan Libur Awal Ramadhan 1448 H", kategori: "Libur Keagamaan" },
+            { tanggal: "8 – 19 Maret 2027", semester: "GENAP", kegiatan: "Perkiraan Libur Seputar Hari Raya Idul Fitri 1448 H", kategori: "Libur Keagamaan" },
+            { tanggal: "11 – 12 Maret 2027", semester: "GENAP", kegiatan: "Hari Raya Idul Fitri 1448 H", kategori: "Libur Nasional" },
+            { tanggal: "25 – 26 Maret 2027", semester: "GENAP", kegiatan: "Libur Nasional", kategori: "Libur Nasional" },
+            { tanggal: "1 Mei 2027", semester: "GENAP", kegiatan: "Libur Nasional Hari Buruh Internasional", kategori: "Libur Nasional" },
+            { tanggal: "6 Mei 2027", semester: "GENAP", kegiatan: "Libur Nasional Kenaikan Isa Almasih", kategori: "Libur Nasional" },
+            { tanggal: "17 Mei 2027", semester: "GENAP", kegiatan: "Hari Raya Idul Adha 1448 H", kategori: "Libur Nasional" },
+            { tanggal: "20 Mei 2027", semester: "GENAP", kegiatan: "Libur Nasional", kategori: "Libur Nasional" },
+            { tanggal: "1 & 6 Juni 2027", semester: "GENAP", kegiatan: "Libur Nasional Hari Lahir Pancasila & Hari Besar", kategori: "Libur Nasional" },
+            { tanggal: "7 – 11 Juni 2027", semester: "GENAP", kegiatan: "Penilaian Akhir Tahun (PAT) / ASAT Semester Genap", kategori: "Asesmen" },
+            { tanggal: "25 Juni 2027", semester: "GENAP", kegiatan: "Pembagian Buku Laporan Hasil Belajar (Rapor) Kenaikan Kelas", kategori: "Rapor" },
+            { tanggal: "26 Jun – 10 Jul 2027", semester: "GENAP", kegiatan: "Libur Semester Genap / Akhir Tahun Ajaran 2026/2027", kategori: "Libur Semester" }
+        ];
+
+        // =====================================================================
+        // STATE APLIKASI & INISIALISASI
+        // =====================================================================
+        let activeMenuId = "modul_ajar";
+        let isEditMode = false;
+        let isAiGeneratedContent = false;
+        let currentZoom = 1;
+        let identitasData = {
+            sekolah: "SMK Trimulia Jakarta",
+            npsn: "Program Keahlian: Teknik Komputer & Jaringan (TKJ), Manajemen Perkantoran & Layanan Bisnis (MPLB), Bisnis Retail (BR)",
+            kota: "Jakarta",
+            guru: "Solihin, S.T",
+            nipGuru: "-",
+            kepsek: "Juni Abdillah, S.Pd",
+            nipKepsek: "-",
+            ta: "2026/2027",
+            tanggal: "8 Agustus 2026"
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const savedIdentitas = localStorage.getItem("sipandu_smk_trimulia_identitas");
+                if (savedIdentitas) {
+                    identitasData = { ...identitasData, ...JSON.parse(savedIdentitas) };
+                }
+            } catch (e) {
+                console.warn("Gagal membaca identitas tersimpan:", e);
+            }
+
+            populateDropdownGuruSmk();
+            renderMenuGenerator();
+            sinkronkanTampilanIdentitas();
+            renderTemplatePratinjau();
+            filterKaldikAgenda("SEMUA");
+            updateHistoryBadge();
+            updateApiKeyStatusUI();
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+
+        // =====================================================================
+        // PEMILIHAN GURU SMK TRIMULIA & MAPEL CEPAT
+        // =====================================================================
+        function populateDropdownGuruSmk() {
+            const selectEl = document.getElementById("select-guru-smk");
+            if (!selectEl) return;
+
+            selectEl.innerHTML = DATA_GURU_SMK_TRIMULIA.map(g =>
+                `<option value="${g.kode}">${g.nama} — ${g.mapel[0]}</option>`
+            ).join("");
+
+            const matched = DATA_GURU_SMK_TRIMULIA.find(g => g.nama === identitasData.guru) || DATA_GURU_SMK_TRIMULIA[0];
+            if (matched) {
+                selectEl.value = matched.kode;
+                renderQuickMapelPills(matched.mapel);
+                const infoMapel = document.getElementById("info-mapel-guru-terpilih");
+                if (infoMapel) {
+                    infoMapel.textContent = `Kelas Ampuan: ${matched.kelas} (${matched.jpMinggu} JP/Minggu)`;
+                }
+            }
+        }
+
+        function renderQuickMapelPills(mapelList) {
+            const container = document.getElementById("quick-mapel-pills");
+            if (!container || !Array.isArray(mapelList)) return;
+            const currentMapel = document.getElementById("input-mapel")?.value || mapelList[0];
+
+            container.innerHTML = mapelList.map(m => {
+                const active = m === currentMapel;
+                return `
+                    <button type="button" onclick="pilihMapelCepat('${m.replace(/'/g, "\\'")}')"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border cursor-pointer ${
+                            active
+                                ? 'bg-amber-400 text-edu-navy border-amber-300 font-bold'
+                                : 'bg-white/15 text-white border-white/20 hover:bg-white/25'
+                        }">
+                        ${m}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function pilihMapelCepat(namaMapel) {
+            const inputMapel = document.getElementById("input-mapel");
+            if (inputMapel) inputMapel.value = namaMapel;
+
+            const selectEl = document.getElementById("select-guru-smk");
+            const guruObj = DATA_GURU_SMK_TRIMULIA.find(g => g.kode === selectEl?.value);
+            if (guruObj) renderQuickMapelPills(guruObj.mapel);
+
+            isAiGeneratedContent = false;
+            renderTemplatePratinjau();
+            tampilkanToast(`Mata pelajaran diatur ke: ${namaMapel}`, "info");
+        }
+
+        function pilihGuruSmkTrimulia(kode) {
+            const guruObj = DATA_GURU_SMK_TRIMULIA.find(g => g.kode === String(kode));
+            if (!guruObj) return;
+
+            identitasData.guru = guruObj.nama;
+            identitasData.nipGuru = guruObj.nip || "-";
+            localStorage.setItem("sipandu_smk_trimulia_identitas", JSON.stringify(identitasData));
+            sinkronkanTampilanIdentitas();
+
+            const infoMapel = document.getElementById("info-mapel-guru-terpilih");
+            if (infoMapel) {
+                infoMapel.textContent = `Kelas Ampuan: ${guruObj.kelas} (${guruObj.jpMinggu} JP/Minggu)`;
+            }
+
+            if (guruObj.mapel && guruObj.mapel.length > 0) {
+                document.getElementById("input-mapel").value = guruObj.mapel[0];
+            }
+            renderQuickMapelPills(guruObj.mapel);
+
+            const firstKelas = guruObj.kelas.split(",")[0].trim();
+            if (firstKelas) {
+                document.getElementById("input-kelas").value = firstKelas.startsWith("Kelas") ? firstKelas : `Kelas ${firstKelas}`;
+            }
+
+            isAiGeneratedContent = false;
+            renderTemplatePratinjau();
+        }
+
+        // =====================================================================
+        // RENDER MENU & SINKRONISASI PRATINJAU A4
+        // =====================================================================
+        function renderMenuGenerator() {
+            const grid = document.getElementById("menu-generator-grid");
+            if (!grid) return;
+
+            grid.innerHTML = MENU_PERANGKAT.map(item => {
+                const isActive = item.id === activeMenuId;
+                return `
+                    <button type="button" onclick="pilihMenuPerangkat('${item.id}')"
+                        class="text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 cursor-pointer ${
+                            isActive
+                                ? 'bg-blue-50 border-edu-blue ring-2 ring-blue-500/20 shadow-xs'
+                                : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-blue-300'
+                        }">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                            isActive ? 'bg-edu-blue text-white' : 'bg-white text-slate-600 border border-slate-200'
+                        }">
+                            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs ${isActive ? 'text-edu-navy' : 'text-slate-800'} leading-snug">
+                                ${item.title}
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                                ${item.shortDesc}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function pilihMenuPerangkat(menuId) {
+            activeMenuId = menuId;
+            isAiGeneratedContent = false;
+            renderMenuGenerator();
+
+            const selected = MENU_PERANGKAT.find(m => m.id === menuId);
+            if (!selected) return;
+
+            document.getElementById("active-menu-title").textContent = selected.title;
+            document.getElementById("active-menu-desc").textContent = selected.shortDesc;
+
+            const iconWrap = document.getElementById("active-menu-icon-wrap");
+            if (iconWrap) {
+                iconWrap.innerHTML = `<i data-lucide="${selected.icon}" class="w-5 h-5"></i>`;
+                if (window.lucide) lucide.createIcons();
+            }
+
+            renderTemplatePratinjau();
+        }
+
+        function sinkronkanPratinjauOtomatis() {
+            if (!isAiGeneratedContent) {
+                renderTemplatePratinjau();
+            }
+        }
+
+        function resetKeTemplateBawaan() {
+            isAiGeneratedContent = false;
+            renderTemplatePratinjau();
+            tampilkanToast("Pratinjau dikembalikan ke templat standar.", "info");
+        }
+
+        function renderTemplatePratinjau() {
+            const contentEl = document.getElementById("document-content");
+            if (!contentEl) return;
+
+            const jenjang = document.getElementById("input-jenjang")?.value || "SMK Fase E (Kelas X)";
+            const kelas = document.getElementById("input-kelas")?.value.trim() || "Kelas X TKJ";
+            const semester = document.getElementById("input-semester")?.value || "Ganjil (Juli – Desember 2026)";
+            const alokasi = document.getElementById("input-alokasi")?.value.trim() || "6 JP (6 x 45 Menit)";
+            const mapel = document.getElementById("input-mapel")?.value.trim() || "Dasar-Dasar Program Keahlian TKJ";
+            const topik = document.getElementById("input-topik")?.value.trim() || "Materi Pokok Pembelajaran";
+            const modelBelajar = document.getElementById("input-model")?.value || "Project Based Learning (PjBL)";
+            const profilLulusan = document.getElementById("input-profil")?.value || "Penalaran Kritis, Kreativitas, Kolaborasi";
+            const catatan = document.getElementById("input-catatan")?.value.trim() || "Laboratorium / Bengkel Praktik SMK Trimulia Jakarta";
+
+            const tabelIdentitasStandar = `
+                <h2>A. INFORMASI UMUM</h2>
+                <table>
+                    <tr><th style="width: 30%; text-align: left;">Nama Penyusun</th><td style="width: 70%;">${identitasData.guru}</td></tr>
+                    <tr><th style="text-align: left;">NIP / NUPTK</th><td>${identitasData.nipGuru || "-"}</td></tr>
+                    <tr><th style="text-align: left;">Satuan Pendidikan</th><td>${identitasData.sekolah}</td></tr>
+                    <tr><th style="text-align: left;">Jenjang / Fase / Kelas</th><td>${jenjang} / ${kelas}</td></tr>
+                    <tr><th style="text-align: left;">Mata Pelajaran</th><td>${mapel}</td></tr>
+                    <tr><th style="text-align: left;">Semester / Tahun Ajaran</th><td>${semester} — TA ${identitasData.ta}</td></tr>
+                    <tr><th style="text-align: left;">Alokasi Waktu</th><td>${alokasi}</td></tr>
+                    <tr><th style="text-align: left;">Acuan Regulasi CP</th><td>KepKa BSKAP Kemendikdasmen No. 046/H/KR/2025 (Lampiran III SMK)</td></tr>
+                </table>
+            `;
+
+            const templates = {
+                modul_ajar: `
+                    <h1>MODUL AJAR KURIKULUM MERDEKA SMK</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">ACUAN KEPKA BSKAP NO. 046/H/KR/2025 — TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. KOMPETENSI INTI & CAPAIAN PEMBELAJARAN (LAMPIRAN III SMK)</h2>
+                    <p><strong>1. Topik / Materi Pokok:</strong> ${topik}</p>
+                    <p><strong>2. Tujuan Pembelajaran (TP):</strong> Berdasarkan Capaian Pembelajaran KepKa BSKAP No. 046/H/KR/2025 Lampiran III, peserta didik mampu menganalisis konsep, menerapkan prosedur kerja standar industri (SOP), serta mempraktikkan keterampilan pada materi <em>${topik}</em> secara mandiri dan kolaboratif.</p>
+                    <p><strong>3. Dimensi Profil Lulusan (Permendikdasmen No. 10/2025):</strong> ${profilLulusan}.</p>
+                    <p><strong>4. Sarana & Prasarana:</strong> ${catatan}.</p>
+                    <h2>C. LANGKAH-LANGKAH PEMBELAJARAN (${modelBelajar.toUpperCase()})</h2>
+                    <table>
+                        <thead>
+                            <tr><th style="width: 22%;">Tahapan</th><th style="width: 63%;">Deskripsi Kegiatan Pembelajaran</th><th style="width: 15%;">Waktu</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Pendahuluan</strong><br><em>(Mindful)</em></td><td>Salam, doa, presensi, apersepsi kontekstual dunia kerja/IDUKA terkait ${topik}, serta penyampaian tujuan dan asesmen.</td><td style="text-align: center;">15%</td></tr>
+                            <tr><td><strong>Kegiatan Inti</strong><br><em>(Meaningful & Joyful)</em></td><td>Penerapan sintaks <strong>${modelBelajar}</strong>: orientasi studi kasus industri, perencanaan proyek/praktik, pelaksanaan unjuk kerja sesuai standar K3LH, serta presentasi hasil.</td><td style="text-align: center;">70%</td></tr>
+                            <tr><td><strong>Penutup</strong></td><td>Refleksi penguasaan kompetensi, umpan balik guru, rangkuman materi, dan tindak lanjut pertemuan berikutnya.</td><td style="text-align: center;">15%</td></tr>
+                        </tbody>
+                    </table>
+                    <h2>D. ASESMEN PEMBELAJARAN</h2>
+                    <p><strong>Asesmen Diagnostik, Formatif & Sumatif:</strong> Observasi sikap kerja, penilaian unjuk kerja/praktik berdasarkan rubrik SOP industri, serta tes pemahaman konsep.</p>
+                `,
+                cp_atp: `
+                    <h1>ANALISIS CAPAIAN PEMBELAJARAN (CP) & ALUR TUJUAN PEMBELAJARAN (ATP)</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">KEPKA BSKAP NO. 046/H/KR/2025 (LAMPIRAN III SMK) — TA ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. PEMETAAN ELEMEN CP (046/H/KR/2025), TUJUAN PEMBELAJARAN & ALUR JP</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">Elemen CP</th>
+                                <th style="width: 27%;">Capaian Pembelajaran (KepKa 046/2025)</th>
+                                <th style="width: 30%;">Tujuan Pembelajaran (TP)</th>
+                                <th style="width: 15%;">Dimensi Profil Lulusan</th>
+                                <th style="width: 10%;">Alokasi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Elemen 1</strong><br>${topik}</td>
+                                <td>Peserta didik mampu memahami dan menerapkan prinsip kerja serta standar operasional pada lingkup ${topik}.</td>
+                                <td>1.1 Menjelaskan konsep dasar dan alur kerja ${topik}.<br>1.2 Mengidentifikasi kebutuhan perangkat dan prosedur K3LH.</td>
+                                <td>${profilLulusan}</td>
+                                <td style="text-align: center;">${alokasi}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Elemen 2</strong><br>Implementasi & Pengujian</td>
+                                <td>Peserta didik mampu melaksanakan instalasi, pengelolaan, atau praktik kerja sesuai standar IDUKA.</td>
+                                <td>2.1 Melakukan praktik/simulasi penyelesaian studi kasus.<br>2.2 Mengevaluasi hasil kerja dan menyusun laporan teknis.</td>
+                                <td>Penalaran Kritis & Mandiri</td>
+                                <td style="text-align: center;">${alokasi}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                prota: `
+                    <h1>PROGRAM TAHUNAN (PROTA)</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">ACUAN KALENDER PENDIDIKAN DISDIK DKI JAKARTA TA ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. DISTRIBUSI ALOKASI WAKTU TAHUNAN (36 PEKAN EFEKTIF)</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Semester</th>
+                                <th style="width: 45%;">Pokok Bahasan / Alur Tujuan Pembelajaran</th>
+                                <th style="width: 20%;">Alokasi Waktu</th>
+                                <th style="width: 20%;">Keterangan Kaldik DKI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center;"><strong>Ganjil</strong><br>(Jul – Des 2026)</td>
+                                <td>1. Pengenalan Lingkup Kerja & K3LH (${topik})<br>2. Perencanaan dan Analisis Kebutuhan Teknis<br>3. Praktik Dasar dan Pemecahan Masalah</td>
+                                <td style="text-align: center;">19 Pekan Efektif<br>(${alokasi} / Bab)</td>
+                                <td>MPLS: 13–15 Jul 2026<br>PAS/ASAS: 30 Nov – 4 Des 2026<br>Rapor: 18 Des 2026</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;"><strong>Genap</strong><br>(Jan – Jun 2027)</td>
+                                <td>4. Pengembangan Proyek Terapan Berbasis Industri<br>5. Pengujian Kualitas & Troubleshooting<br>6. Evaluasi Proyek Akhir & Persiapan PKL/Uji Kompetensi</td>
+                                <td style="text-align: center;">17 Pekan Efektif<br>(${alokasi} / Bab)</td>
+                                <td>Masuk: 4 Jan 2027<br>Libur Idul Fitri: 8–19 Mar 2027<br>PAT/ASAT: 7–11 Jun 2027</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2" style="text-align: right;">TOTAL PEKAN EFEKTIF TAHUN AJARAN ${identitasData.ta}</th>
+                                <th colspan="2" style="text-align: center;">36 Minggu Efektif Belajar</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                promes: `
+                    <h1>PROGRAM SEMESTER (PROMES)</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">${semester.toUpperCase()} — TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. MATRIKS DISTRIBUSI PEKAN EFEKTIF (KALDIK DISDIK DKI JAKARTA)</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th rowspan="2" style="width: 34%;">Tujuan Pembelajaran / Materi Pokok</th>
+                                <th rowspan="2" style="width: 10%;">JP</th>
+                                <th colspan="6">Distribusi Bulan & Pekan Efektif</th>
+                            </tr>
+                            <tr>
+                                <th>Bln 1</th><th>Bln 2</th><th>Bln 3</th><th>Bln 4</th><th>Bln 5</th><th>Bln 6</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TP 1:</strong> Pengenalan konsep dan standar kerja pada materi ${topik}</td>
+                                <td style="text-align: center;">${alokasi}</td>
+                                <td style="text-align: center;">✓✓</td><td style="text-align: center;">✓</td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TP 2:</strong> Perencanaan dan praktik prosedur kerja (${modelBelajar})</td>
+                                <td style="text-align: center;">${alokasi}</td>
+                                <td></td><td style="text-align: center;">✓✓</td><td style="text-align: center;">✓✓</td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TP 3:</strong> Pengujian, evaluasi hasil kerja, dan presentasi proyek</td>
+                                <td style="text-align: center;">${alokasi}</td>
+                                <td></td><td></td><td></td><td style="text-align: center;">✓✓</td><td style="text-align: center;">✓✓</td><td style="text-align: center;">ASAS/ASAT</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Catatan Kalender Pendidikan DKI Jakarta:</strong> Jadwal menyesuaikan libur nasional, MPLS (13–15 Juli 2026), perkiraan libur Ramadhan/Idul Fitri 1448 H (Februari–Maret 2027), serta jadwal ASAS/ASAT dan pembagian rapor.</p>
+                `,
+                lkpd: `
+                    <h1>LEMBAR KERJA PESERTA DIDIK (LKPD) / JOBSHEET PRAKTIK SMK</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. PETUNJUK KERJA & KESELAMATAN (K3LH)</h2>
+                    <p><strong>Topik Praktik:</strong> ${topik}</p>
+                    <ul>
+                        <li>Periksa kelengkapan alat, bahan, dan perangkat kerja (${catatan}) sebelum memulai praktik.</li>
+                        <li>Patuhi prosedur Kesehatan, Keselamatan Kerja, dan Lingkungan Hidup (K3LH) di ruang praktik/laboratorium.</li>
+                        <li>Catat setiap langkah konfigurasi/pengerjaan dan dokumentasikan hasil pengujian.</li>
+                    </ul>
+                    <h2>C. LANGKAH KERJA & LEMBAR PENGAMATAN</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">No</th>
+                                <th style="width: 37%;">Langkah Kerja / Instruksi Praktik</th>
+                                <th style="width: 35%;">Hasil Pengamatan / Output</th>
+                                <th style="width: 20%;">Status (Sesuai/Tidak)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="text-align: center;">1</td><td>Persiapan alat, bahan, dan identifikasi spesifikasi kebutuhan kerja</td><td>........................................................</td><td style="text-align: center;">[ ] Ya &nbsp; [ ] Tidak</td></tr>
+                            <tr><td style="text-align: center;">2</td><td>Pelaksanaan proses kerja utama sesuai SOP pada topik ${topik}</td><td>........................................................</td><td style="text-align: center;">[ ] Ya &nbsp; [ ] Tidak</td></tr>
+                            <tr><td style="text-align: center;">3</td><td>Pengujian fungsi, troubleshooting, dan verifikasi kualitas hasil</td><td>........................................................</td><td style="text-align: center;">[ ] Ya &nbsp; [ ] Tidak</td></tr>
+                        </tbody>
+                    </table>
+                    <h2>D. PERTANYAAN ANALISIS (HOTS)</h2>
+                    <ol>
+                        <li>Jelaskan kendala teknis yang muncul selama proses pengerjaan dan bagaimana langkah penyelesaiannya!</li>
+                        <li>Bagaimana penerapan efisiensi kerja dan standar kualitas industri pada praktik yang telah Anda lakukan?</li>
+                    </ol>
+                `,
+                bahan_ajar: `
+                    <h1>BAHAN AJAR & MODUL RINGKAS PESERTA DIDIK</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. URAIAN MATERI POKOK: ${topik.toUpperCase()}</h2>
+                    <p><strong>1. Konsep Dasar & Relevansi Industri:</strong> Materi <em>${topik}</em> merupakan kompetensi fundamental pada mata pelajaran <strong>${mapel}</strong> yang membekali peserta didik SMK Trimulia Jakarta agar siap menghadapi standar operasional di Dunia Usaha dan Dunia Industri (IDUKA).</p>
+                    <p><strong>2. Prosedur & Implementasi Teknis:</strong> Pelaksanaan kerja mencakup tahapan perencanaan kebutuhan, persiapan perangkat (${catatan}), eksekusi sesuai Standard Operating Procedure (SOP), serta pengujian hasil akhir.</p>
+                    <h2>C. STUDI KASUS KONTEKSTUAL</h2>
+                    <p>Sebuah perusahaan mitra industri membutuhkan solusi operasional terkait <strong>${topik}</strong> dengan target efisiensi waktu dan keandalan sistem. Peserta didik diminta menganalisis kebutuhan perangkat dan menyusun langkah penyelesaiannya.</p>
+                    <h2>D. GLOSARIUM ISTILAH PENTING</h2>
+                    <table>
+                        <thead>
+                            <tr><th style="width: 30%;">Istilah / Konsep</th><th style="width: 70%;">Pengertian & Fungsi dalam Praktik</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>SOP (Standard Operating Procedure)</strong></td><td>Pedoman langkah kerja baku untuk menjamin keamanan, konsistensi, dan kualitas hasil pekerjaan.</td></tr>
+                            <tr><td><strong>K3LH</strong></td><td>Kesehatan, Keselamatan Kerja, dan Lingkungan Hidup yang wajib diterapkan di setiap area kerja praktik.</td></tr>
+                            <tr><td><strong>Quality Control (QC)</strong></td><td>Proses pengujian dan verifikasi hasil kerja agar sesuai dengan spesifikasi teknis yang ditetapkan.</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                asesmen: `
+                    <h1>KISI-KISI PENULISAN SOAL & INSTRUMEN ASESMEN SUMATIF</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. KISI-KISI SOAL ASESMEN HOTS</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">No</th>
+                                <th style="width: 32%;">Tujuan Pembelajaran</th>
+                                <th style="width: 25%;">Materi Pokok</th>
+                                <th style="width: 20%;">Indikator Soal</th>
+                                <th style="width: 15%;">Level / Bentuk</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center;">1</td>
+                                <td>Menganalisis konsep dan prinsip kerja ${topik}</td>
+                                <td>${topik}</td>
+                                <td>Disajikan studi kasus industri, peserta didik dapat menentukan solusi teknis yang tepat.</td>
+                                <td style="text-align: center;">L3 (C4) / PG</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">2</td>
+                                <td>Mengevaluasi prosedur kerja dan troubleshooting</td>
+                                <td>Implementasi & K3LH</td>
+                                <td>Peserta didik dapat menguraikan langkah perbaikan terhadap kendala operasional.</td>
+                                <td style="text-align: center;">L3 (C5) / Uraian</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h2>C. CONTOH BUTIR SOAL & KUNCI JAWABAN</h2>
+                    <p><strong>Soal Pilihan Ganda (HOTS):</strong><br>Dalam penerapan <em>${topik}</em> di lingkungan kerja profesional, langkah pertama yang harus dilakukan sebelum eksekusi teknis agar terhindar dari kesalahan spesifikasi adalah...<br>A. Langsung melakukan instalasi perangkat<br>B. Melakukan analisis kebutuhan dan verifikasi SOP serta K3LH<br>C. Membuat laporan akhir kegiatan<br>D. Mengganti seluruh komponen utama<br><strong>Kunci Jawaban: B</strong></p>
+                    <p><strong>Soal Uraian:</strong><br>Jelaskan tahapan sistematis dalam merancang dan menguji hasil kerja pada topik <em>${topik}</em> sesuai standar industri!</p>
+                `,
+                p5: `
+                    <h1>MODUL PROJEK PENGUATAN PROFIL LULUSAN / KOKURIKULER SMK</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">SELARAS PERMENDIKDASMEN NO. 10 & 13 TAHUN 2025 — TA ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. INFORMASI PROJEK & 8 DIMENSI PROFIL LULUSAN</h2>
+                    <p><strong>1. Tema & Topik Projek:</strong> Kebekerjaan — <em>"${topik}: Membangun Etos Kerja Profesional dan Kesiapan Karier Lulusan SMK"</em>.</p>
+                    <p><strong>2. Dimensi Profil Lulusan Sasaran (SKL 2025):</strong> ${profilLulusan}.</p>
+                    <h2>C. ALUR AKTIVITAS PROJEK P5 SMK</h2>
+                    <table>
+                        <thead>
+                            <tr><th style="width: 22%;">Tahapan Alur</th><th style="width: 63%;">Aktivitas Peserta Didik</th><th style="width: 15%;">Durasi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>1. Temukan</strong><br><em>(Pengenalan)</em></td><td>Eksplorasi kebutuhan dunia kerja/IDUKA, budaya kerja 5R (Ringkas, Rapi, Resik, Rawat, Rajin), dan pemetaan potensi diri.</td><td style="text-align: center;">25%</td></tr>
+                            <tr><td><strong>2. Bayangkan</strong><br><em>(Kontekstualisasi)</em></td><td>Observasi langsung/virtual ke industri mitra, wawancara praktisi, dan identifikasi tantangan karier di bidang keahlian.</td><td style="text-align: center;">25%</td></tr>
+                            <tr><td><strong>3. Lakukan</strong><br><em>(Aksi Nyata)</em></td><td>Simulasi proyek kerja tim, penyusunan portofolio karier/CV profesional, serta simulasi wawancara kerja.</td><td style="text-align: center;">35%</td></tr>
+                            <tr><td><strong>4. Bagikan</strong><br><em>(Refleksi & Tindak Lanjut)</em></td><td>Pameran karya/portofolio kebekerjaan, refleksi umpan balik dari guru dan praktisi, serta rencana tindak lanjut karier.</td><td style="text-align: center;">15%</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                jurnal: `
+                    <h1>JURNAL MENGAJAR & AGENDA HARIAN GURU</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">${semester.toUpperCase()} — TAHUN AJARAN ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. REKAPITULASI PELAKSANAAN PEMBELAJARAN</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 14%;">Hari / Tanggal</th>
+                                <th style="width: 10%;">Jam Ke-</th>
+                                <th style="width: 14%;">Kelas</th>
+                                <th style="width: 32%;">Materi Pokok / Kegiatan Belajar</th>
+                                <th style="width: 15%;">Kehadiran Siswa</th>
+                                <th style="width: 15%;">Catatan / Refleksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Senin, 20 Jul 2026</td>
+                                <td style="text-align: center;">1 – 4</td>
+                                <td style="text-align: center;">${kelas}</td>
+                                <td>Pengantar ${topik} dan kontrak belajar</td>
+                                <td style="text-align: center;">Hadir: 34<br>S/I/A: 0</td>
+                                <td>Pembelajaran berjalan kondusif</td>
+                            </tr>
+                            <tr>
+                                <td>Senin, 27 Jul 2026</td>
+                                <td style="text-align: center;">1 – 4</td>
+                                <td style="text-align: center;">${kelas}</td>
+                                <td>Praktik terbimbing (${modelBelajar})</td>
+                                <td style="text-align: center;">Hadir: 33<br>Izin: 1</td>
+                                <td>Siswa antusias dalam praktik kelompok</td>
+                            </tr>
+                            <tr>
+                                <td>Senin, 3 Agu 2026</td>
+                                <td style="text-align: center;">1 – 4</td>
+                                <td style="text-align: center;">${kelas}</td>
+                                <td>Presentasi hasil proyek dan asesmen formatif</td>
+                                <td style="text-align: center;">Hadir: 34<br>S/I/A: 0</td>
+                                <td>Target TP tercapai dengan baik</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                minggu_efektif: `
+                    <h1>ANALISIS RINCIAN MINGGU EFEKTIF BELAJAR</h1>
+                    <p style="text-align: center; font-weight: bold; margin-bottom: 12px;">BERDASARKAN KALENDER PENDIDIKAN DISDIK DKI JAKARTA TA ${identitasData.ta}</p>
+                    ${tabelIdentitasStandar}
+                    <h2>B. PERHITUNGAN JUMLAH MINGGU DALAM SATU TAHUN AJARAN</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Semester</th>
+                                <th style="width: 25%;">Bulan</th>
+                                <th style="width: 15%;">Jml Minggu</th>
+                                <th style="width: 15%;">Tidak Efektif</th>
+                                <th style="width: 15%;">Minggu Efektif</th>
+                                <th style="width: 15%;">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td rowspan="6" style="text-align: center;"><strong>Ganjil<br>2026</strong></td><td>Juli 2026</td><td style="text-align: center;">5</td><td style="text-align: center;">2</td><td style="text-align: center;">3</td><td>Libur Smstr & MPLS</td></tr>
+                            <tr><td>Agustus 2026</td><td style="text-align: center;">4</td><td style="text-align: center;">0</td><td style="text-align: center;">4</td><td>Efektif Belajar</td></tr>
+                            <tr><td>September 2026</td><td style="text-align: center;">5</td><td style="text-align: center;">0</td><td style="text-align: center;">5</td><td>Efektif Belajar</td></tr>
+                            <tr><td>Oktober 2026</td><td style="text-align: center;">4</td><td style="text-align: center;">0</td><td style="text-align: center;">4</td><td>Efektif Belajar</td></tr>
+                            <tr><td>November 2026</td><td style="text-align: center;">4</td><td style="text-align: center;">1</td><td style="text-align: center;">3</td><td>PAS/ASAS Ganjil</td></tr>
+                            <tr><td>Desember 2026</td><td style="text-align: center;">5</td><td style="text-align: center;">5</td><td style="text-align: center;">0</td><td>Rapor & Libur Smstr</td></tr>
+                            <tr><td rowspan="6" style="text-align: center;"><strong>Genap<br>2027</strong></td><td>Januari 2027</td><td style="text-align: center;">4</td><td style="text-align: center;">0</td><td style="text-align: center;">4</td><td>Masuk 4 Jan 2027</td></tr>
+                            <tr><td>Februari 2027</td><td style="text-align: center;">4</td><td style="text-align: center;">1</td><td style="text-align: center;">3</td><td>Awal Ramadhan</td></tr>
+                            <tr><td>Maret 2027</td><td style="text-align: center;">5</td><td style="text-align: center;">2</td><td style="text-align: center;">3</td><td>Idul Fitri 1448 H</td></tr>
+                            <tr><td>April 2027</td><td style="text-align: center;">4</td><td style="text-align: center;">0</td><td style="text-align: center;">4</td><td>Efektif Belajar</td></tr>
+                            <tr><td>Mei 2027</td><td style="text-align: center;">4</td><td style="text-align: center;">1</td><td style="text-align: center;">3</td><td>Libur Hari Raya</td></tr>
+                            <tr><td>Juni 2027</td><td style="text-align: center;">5</td><td style="text-align: center;">5</td><td style="text-align: center;">0</td><td>PAT, Rapor & Libur</td></tr>
+                            <tr>
+                                <th colspan="2" style="text-align: right;">JUMLAH TOTAL</th>
+                                <th style="text-align: center;">53</th>
+                                <th style="text-align: center;">17</th>
+                                <th style="text-align: center;">36</th>
+                                <th style="text-align: center;">Pekan Efektif</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                `
+            };
+
+            const menuTitle = MENU_PERANGKAT.find(m => m.id === activeMenuId)?.title || "Perangkat Ajar";
+            contentEl.innerHTML = (templates[activeMenuId] || templates.modul_ajar) +
+                `<p style="margin-top: 12px; font-size: 9pt; color: #475569;"><em>* Pratinjau otomatis menyesuaikan menu <strong>${menuTitle}</strong> berdasarkan KepKa BSKAP No. 046/H/KR/2025. Klik <strong>"Generate Perangkat Ajar AI"</strong> untuk penjabaran lengkap.</em></p>`;
+        }
+
+        function updateKelasOptions() {
+            const jenjang = document.getElementById("input-jenjang").value;
+            const kelasInput = document.getElementById("input-kelas");
+            kelasInput.value = jenjang.includes("Fase E") ? "Kelas X TKJ" : "Kelas XI TKJ";
+        }
+
+        // =====================================================================
+        // GENERATE DOKUMEN DENGAN GEMINI AI
+        // =====================================================================
+        function getActiveGeminiKey() {
+            const localKey = localStorage.getItem("sipandu_gemini_api_key");
+            if (localKey && localKey.trim().length > 10) return localKey.trim();
+            return apiKey;
+        }
+
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        const errText = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errText}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function handleGenerateSubmit(event) {
+            event.preventDefault();
+
+            const activeKey = getActiveGeminiKey();
+            if (!activeKey) {
+                tampilkanToast("Masukkan Gemini API Key terlebih dahulu untuk menggunakan AI.", "error");
+                openModal("modal-apikey");
+                return;
+            }
+
+            const menuObj = MENU_PERANGKAT.find(m => m.id === activeMenuId) || MENU_PERANGKAT[0];
+            const jenjang = document.getElementById("input-jenjang").value;
+            const kelas = document.getElementById("input-kelas").value.trim();
+            const semester = document.getElementById("input-semester").value;
+            const alokasi = document.getElementById("input-alokasi").value.trim();
+            const mapel = document.getElementById("input-mapel").value.trim();
+            const topik = document.getElementById("input-topik").value.trim();
+            const modelBelajar = document.getElementById("input-model").value;
+            const profilLulusan = document.getElementById("input-profil").value;
+            const catatan = document.getElementById("input-catatan").value.trim();
+
+            const loadingOverlay = document.getElementById("ai-loading-overlay");
+            const btnGenerate = document.getElementById("btn-generate");
+            loadingOverlay.classList.remove("hidden");
+            btnGenerate.disabled = true;
+
+            if (window.innerWidth < 1024) {
+                switchMobileTab("preview");
+            }
+
+            const systemPrompt = `Anda adalah pakar kurikulum SMK dan guru profesional di ${identitasData.sekolah} yang menyusun perangkat ajar resmi sesuai standar Kemendikdasmen dan Kalender Pendidikan Dinas Pendidikan Provinsi DKI Jakarta Tahun Ajaran ${identitasData.ta}.
+ATURAN OUTPUT KETAT:
+1. Hasilkan HANYA kode HTML murni (tag <h1>, <h2>, <h3>, <p>, <ul>, <ol>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <strong>, <em>). JANGAN gunakan markdown \`\`\`html dan JANGAN buat kop surat maupun blok tanda tangan karena sudah ada di templat dokumen.
+2. Gunakan regulasi terbaru yang berlaku: Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025 tanggal 16 Juli 2025 (Lampiran III untuk jenjang SMK/MAK, mencabut KepKa BSKAP No. 32/H/KR/2024) serta selaras Permendikdasmen No. 10/2025 (SKL 8 Dimensi Profil Lulusan: Keimanan & Ketakwaan terhadap Tuhan YME, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi), Permendikdasmen No. 12/2025 (Standar Isi), dan Permendikdasmen No. 13/2025 (Kurikulum).
+3. Pada Bagian A (Informasi Umum), tampilkan tabel identitas standar Kemendikdasmen: Nama Penyusun (${identitasData.guru}), NIP/NUPTK (${identitasData.nipGuru || "-"}), Satuan Pendidikan (${identitasData.sekolah}), Jenjang/Fase/Kelas (${jenjang} / ${kelas}), Mata Pelajaran (${mapel}), Semester/Tahun Ajaran (${semester} — TA ${identitasData.ta}), Alokasi Waktu (${alokasi}), dan Acuan Regulasi CP (KepKa BSKAP No. 046/H/KR/2025 Lampiran III SMK). JANGAN mencantumkan kode guru atau tugas tambahan.
+4. Selaraskan dengan kalender resmi Disdik DKI Jakarta TA 2026/2027: Awal masuk 13 Juli 2026 (MPLS 13-15 Juli), PAS/ASAS 30 Nov - 4 Des 2026, Rapor Ganjil 18 Des 2026, Masuk Genap 4 Jan 2027, Perkiraan Libur Ramadhan & Idul Fitri 1448 H (8-10 Feb & 8-19 Mar 2027), Idul Adha 17 Mei 2027, PAT/ASAT 7-11 Juni 2027, Rapor Genap 25 Juni 2027 (Total 36 pekan efektif).
+5. Susun konten yang komprehensif, aplikatif untuk dunia kerja/IDUKA SMK, rapi dalam bentuk tabel dan poin terstruktur, serta siap dicetak pada kertas A4.`;
+
+            const userPrompt = `Susun dokumen lengkap jenis: "${menuObj.title}" (${menuObj.shortDesc}).
+Detail Pembelajaran:
+- Mata Pelajaran: ${mapel}
+- Jenjang / Fase / Kelas: ${jenjang} — ${kelas}
+- Semester: ${semester}
+- Alokasi Waktu: ${alokasi}
+- Topik / Elemen CP / Materi Pokok: ${topik}
+- Model Pembelajaran Vokasi: ${modelBelajar}
+- 8 Dimensi Profil Lulusan (Permendikdasmen 10/2025): ${profilLulusan}
+- Sarana Lab / Bengkel / Catatan: ${catatan || "Standar laboratorium praktik SMK"}`;
+
+            try {
+                const endpoint = "https://sipandu-gemini-proxy.kurikulum-950.workers.dev";
+                const data = await fetchWithRetry(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userPrompt }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { temperature: 0.65, maxOutputTokens: 8192 }
+                    })
+                });
+
+                let rawHtml = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                rawHtml = rawHtml.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+
+                if (!rawHtml) throw new Error("Respons AI kosong.");
+
+                document.getElementById("document-content").innerHTML = rawHtml;
+                isAiGeneratedContent = true;
+
+                simpanKeRiwayat({
+                    id: Date.now(),
+                    jenis: menuObj.title,
+                    menuId: menuObj.id,
+                    mapel: mapel,
+                    kelas: kelas,
+                    topik: topik,
+                    guru: identitasData.guru,
+                    waktu: new Date().toLocaleString("id-ID"),
+                    html: rawHtml
+                });
+
+                tampilkanToast(`${menuObj.title} berhasil disusun oleh SIPANDU AI!`, "success");
+            } catch (error) {
+                console.error("Generate AI Error:", error);
+                tampilkanToast("Gagal menghubungi AI. Periksa koneksi internet atau validitas API Key Anda.", "error");
+            } finally {
+                loadingOverlay.classList.add("hidden");
+                btnGenerate.disabled = false;
+            }
+        }
+
+        // =====================================================================
+        // MANAJEMEN IDENTITAS, API KEY, KALDIK & RIWAYAT
+        // =====================================================================
+        function sinkronkanTampilanIdentitas() {
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+
+            setText("display-nama-sekolah", identitasData.sekolah);
+            setText("display-sub-sekolah", `Program Keahlian: TKJ, MPLB, BR • ${identitasData.kota}`);
+            setText("kop-nama-sekolah", identitasData.sekolah.toUpperCase());
+            setText("kop-sub-sekolah", identitasData.npsn);
+            setText("ttd-nama-sekolah", identitasData.sekolah);
+            setText("ttd-nama-kepsek", identitasData.kepsek);
+            setText("ttd-nip-kepsek", identitasData.nipKepsek || "-");
+            setText("ttd-kota-tanggal", `${identitasData.kota}, ${identitasData.tanggal}`);
+            setText("ttd-nama-guru", identitasData.guru);
+            setText("ttd-nip-guru", identitasData.nipGuru || "-");
+
+            setVal("id-sekolah", identitasData.sekolah);
+            setVal("id-npsn", identitasData.npsn);
+            setVal("id-guru", identitasData.guru);
+            setVal("id-nip-guru", identitasData.nipGuru);
+            setVal("id-kepsek", identitasData.kepsek);
+            setVal("id-nip-kepsek", identitasData.nipKepsek);
+            setVal("id-kota", identitasData.kota);
+            setVal("id-ta", identitasData.ta);
+            setVal("id-tanggal", identitasData.tanggal);
+        }
+
+        function simpanIdentitas(event) {
+            event.preventDefault();
+            identitasData.sekolah = document.getElementById("id-sekolah").value.trim();
+            identitasData.npsn = document.getElementById("id-npsn").value.trim();
+            identitasData.guru = document.getElementById("id-guru").value.trim();
+            identitasData.nipGuru = document.getElementById("id-nip-guru").value.trim() || "-";
+            identitasData.kepsek = document.getElementById("id-kepsek").value.trim();
+            identitasData.nipKepsek = document.getElementById("id-nip-kepsek").value.trim() || "-";
+            identitasData.kota = document.getElementById("id-kota").value.trim();
+            identitasData.ta = document.getElementById("id-ta").value.trim();
+            identitasData.tanggal = document.getElementById("id-tanggal").value.trim();
+
+            localStorage.setItem("sipandu_smk_trimulia_identitas", JSON.stringify(identitasData));
+            sinkronkanTampilanIdentitas();
+            sinkronkanPratinjauOtomatis();
+            closeModal("modal-identitas");
+            tampilkanToast("Identitas sekolah & guru berhasil disimpan!", "success");
+        }
+
+        function updateApiKeyStatusUI() {
+            const label = document.getElementById("apikey-status-label");
+            const input = document.getElementById("input-gemini-apikey");
+            const savedKey = localStorage.getItem("sipandu_gemini_api_key") || "";
+            if (input) input.value = savedKey;
+            if (label) {
+                label.textContent = savedKey ? "API Key Aktif" : "API Key";
+            }
+        }
+
+        function simpanApiKeyLokal() {
+            const val = document.getElementById("input-gemini-apikey")?.value.trim();
+            if (!val) {
+                tampilkanToast("Masukkan API Key terlebih dahulu.", "error");
+                return;
+            }
+            localStorage.setItem("sipandu_gemini_api_key", val);
+            updateApiKeyStatusUI();
+            closeModal("modal-apikey");
+            tampilkanToast("Gemini API Key berhasil disimpan di perangkat Anda!", "success");
+        }
+
+        function hapusApiKeyLokal() {
+            localStorage.removeItem("sipandu_gemini_api_key");
+            updateApiKeyStatusUI();
+            tampilkanToast("API Key lokal telah dihapus.", "info");
+        }
+
+        function filterKaldikAgenda(filter) {
+            const tbody = document.getElementById("kaldik-table-body");
+            if (!tbody) return;
+
+            document.querySelectorAll(".kaldik-filter-btn").forEach(btn => {
+                const match = (filter === "SEMUA" && btn.textContent.includes("Semua")) ||
+                              (filter === "GANJIL" && btn.textContent.includes("Ganjil")) ||
+                              (filter === "GENAP" && btn.textContent.includes("Genap"));
+                btn.className = match
+                    ? "kaldik-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-edu-navy text-white cursor-pointer"
+                    : "kaldik-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer";
+            });
+
+            const filtered = filter === "SEMUA"
+                ? AGENDA_KALDIK_DKI
+                : AGENDA_KALDIK_DKI.filter(a => a.semester === filter);
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-semibold text-slate-800 whitespace-nowrap">${item.tanggal}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${item.semester === 'GANJIL' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'}">${item.semester}</span></td>
+                    <td class="p-2.5 text-slate-700">${item.kegiatan}</td>
+                    <td class="p-2.5 text-slate-500 text-[11px]">${item.kategori}</td>
+                </tr>
+            `).join("");
+        }
+
+        function simpanKeRiwayat(item) {
+            try {
+                const list = JSON.parse(localStorage.getItem("sipandu_riwayat_dokumen") || "[]");
+                list.unshift(item);
+                localStorage.setItem("sipandu_riwayat_dokumen", JSON.stringify(list.slice(0, 20)));
+                updateHistoryBadge();
+            } catch (e) {
+                console.warn("Gagal menyimpan riwayat:", e);
+            }
+        }
+
+        function updateHistoryBadge() {
+            const list = JSON.parse(localStorage.getItem("sipandu_riwayat_dokumen") || "[]");
+            const badge = document.getElementById("history-badge");
+            if (badge) {
+                badge.textContent = list.length;
+                badge.classList.toggle("hidden", list.length === 0);
+            }
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById("history-list");
+            if (!container) return;
+            const list = JSON.parse(localStorage.getItem("sipandu_riwayat_dokumen") || "[]");
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Belum ada riwayat perangkat ajar yang di-generate.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-edu-navy">${item.jenis} • ${item.mapel}</div>
+                        <div class="text-[11px] text-slate-600 truncate">${item.kelas} — ${item.topik}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">${item.guru} • ${item.waktu}</div>
+                    </div>
+                    <button type="button" onclick="muatDariRiwayat(${idx})"
+                        class="px-3 py-1.5 rounded-lg bg-edu-blue text-white text-xs font-bold shrink-0 hover:bg-blue-700 cursor-pointer">
+                        Buka
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function muatDariRiwayat(index) {
+            const list = JSON.parse(localStorage.getItem("sipandu_riwayat_dokumen") || "[]");
+            const item = list[index];
+            if (!item) return;
+
+            document.getElementById("document-content").innerHTML = item.html;
+            isAiGeneratedContent = true;
+            closeModal("modal-riwayat");
+            tampilkanToast(`Memuat kembali ${item.jenis} dari riwayat.`, "success");
+        }
+
+        // =====================================================================
+        // KONTROL PRATINJAU, EDIT LANGSUNG, SALIN & EKSPOR WORD
+        // =====================================================================
+        function ubahZoom(delta) {
+            currentZoom = Math.min(1.2, Math.max(0.7, Number((currentZoom + delta).toFixed(1))));
+            const paper = document.getElementById("printable-area");
+            const indicator = document.getElementById("zoom-indicator");
+            if (paper) paper.style.transform = `scale(${currentZoom})`;
+            if (indicator) indicator.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const content = document.getElementById("document-content");
+            const btn = document.getElementById("btn-toggle-edit");
+            const label = document.getElementById("label-edit-mode");
+
+            if (content) {
+                content.contentEditable = isEditMode ? "true" : "false";
+                content.classList.toggle("ring-2", isEditMode);
+                content.classList.toggle("ring-amber-400", isEditMode);
+                content.classList.toggle("p-2", isEditMode);
+            }
+            if (btn && label) {
+                btn.className = isEditMode
+                    ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 text-edu-navy text-xs font-bold transition cursor-pointer"
+                    : "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer";
+                label.textContent = isEditMode ? "Selesai Edit" : "Edit Langsung";
+            }
+            tampilkanToast(isEditMode ? "Mode edit langsung aktif. Klik teks pada kertas A4 untuk mengubah." : "Perubahan teks disimpan di pratinjau.", "info");
+        }
+
+        function salinTeksDokumen() {
+            const area = document.getElementById("printable-area");
+            if (!area) return;
+            const range = document.createRange();
+            range.selectNode(area);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            try {
+                document.execCommand("copy");
+                tampilkanToast("Isi dokumen berhasil disalin ke clipboard!", "success");
+            } catch (e) {
+                tampilkanToast("Gagal menyalin dokumen.", "error");
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        function exportToWord() {
+            const content = document.getElementById("printable-area")?.innerHTML || "";
+            const menuObj = MENU_PERANGKAT.find(m => m.id === activeMenuId);
+            const mapel = document.getElementById("input-mapel")?.value.trim() || "Perangkat_Ajar";
+            const fileName = `SIPANDU_${(menuObj?.title || "Dokumen").replace(/[^a-zA-Z0-9]/g, "_")}_${mapel.replace(/[^a-zA-Z0-9]/g, "_")}.doc`;
+
+            const htmlDoc = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Dokumen Perangkat Ajar</title>
+                <style>
+                    body { font-family: 'Times New Roman', serif; font-size: 11pt; line-height: 1.45; }
+                    h1 { font-size: 14pt; text-align: center; text-transform: uppercase; }
+                    h2 { font-size: 11.5pt; border-bottom: 1px solid #000; padding-bottom: 2px; text-transform: uppercase; }
+                    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10pt; }
+                    th, td { border: 1px solid #000; padding: 5px 6px; vertical-align: top; }
+                    th { background-color: #f1f5f9; font-weight: bold; }
+                </style></head>
+                <body>${content}</body></html>
+            `;
+
+            const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            tampilkanToast(`Berhasil mengunduh ${fileName}`, "success");
+        }
+
+        // =====================================================================
+        // MODAL, MOBILE TAB & TOAST
+        // =====================================================================
+        function openModal(id) {
+            if (id === "modal-riwayat") renderHistoryList();
+            if (id === "modal-apikey") updateApiKeyStatusUI();
+            document.getElementById(id)?.classList.remove("hidden");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add("hidden");
+        }
+
+        function switchMobileTab(tab) {
+            const panelForm = document.getElementById("panel-form");
+            const panelPreview = document.getElementById("panel-preview");
+            const tabForm = document.getElementById("tab-mobile-form");
+            const tabPreview = document.getElementById("tab-mobile-preview");
+
+            if (tab === "form") {
+                panelForm.classList.remove("hidden");
+                panelPreview.classList.add("hidden");
+                tabForm.className = "py-2.5 flex items-center justify-center gap-1.5 text-amber-400 border-b-2 border-amber-400";
+                tabPreview.className = "py-2.5 flex items-center justify-center gap-1.5 text-slate-300 border-b-2 border-transparent";
+            } else {
+                panelForm.classList.add("hidden");
+                panelPreview.classList.remove("hidden");
+                tabPreview.className = "py-2.5 flex items-center justify-center gap-1.5 text-amber-400 border-b-2 border-amber-400";
+                tabForm.className = "py-2.5 flex items-center justify-center gap-1.5 text-slate-300 border-b-2 border-transparent";
+            }
+        }
+
+        function tampilkanToast(pesan, tipe = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-rose-600 text-white",
+                info: "bg-edu-navy text-white"
+            };
+
+            const toast = document.createElement("div");
+            toast.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 transition transform translate-y-0 ${colors[tipe] || colors.info}`;
+            toast.textContent = pesan;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
