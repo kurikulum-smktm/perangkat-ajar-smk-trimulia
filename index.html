@@ -1436,7 +1436,7 @@ Detail Pembelajaran:
 - Sarana Lab / Bengkel / Catatan: ${catatan || "Standar laboratorium praktik SMK"}`;
 
             try {
-                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
+                const endpoint = "https://sipandu-gemini-proxy.kurikulum-950.workers.dev";
                 const data = await fetchWithRetry(endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
